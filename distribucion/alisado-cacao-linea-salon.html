@@ -12,7 +12,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alisado de Cacao para salones en Venezuela | BelaFios</title>
 <meta name="description" content="Alisado de Cacao de Amazônica Beleza para pelo maltratado, crespo y afro, sin formol y con hasta 6 meses de liso. Pide precio de distribución para tu salón.">
-<meta name="keywords" content="alisado cacao distribuidor venezuela,keratina cacao para salones,amazonica beleza cacao venezuela,activo alisante cacao pelo maltratado,comprar alisado cacao por mayor venezuela,distribuidor keratina cacao caracas,alisado cacao al por mayor venezuela,proveedor alisado cacao venezuela">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://belafios.com/distribucion/alisado-cacao-linea-salon.html">
 <link rel="icon" href="/favicon.ico">
@@ -361,7 +360,7 @@ document.addEventListener('click',function(e){
  * Fuente única: este archivo. tools/tracking_build.py lo copia dentro de cada página
  * entre los marcadores bf-tracking (inicio y fin).
  * Eventos:
- *   whatsapp_click  -> intencion (diagnostico|tienda|distribucion|dotacion|bienestar_intimo), cta_ubicacion, section
+ *   whatsapp_click  -> intencion (diagnostico|color|tienda|distribucion|dotacion|bienestar_intimo), cta_ubicacion, section
  *   generate_lead   -> lead_source = guia_marabina, page_path (solo con respuesta OK del webhook)
  * Nunca se envían datos personales: safeParams filtra claves y valores. */
 (function (root, factory) {
@@ -371,7 +370,7 @@ document.addEventListener('click',function(e){
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var INTENCIONES = ['diagnostico', 'tienda', 'distribucion', 'dotacion', 'bienestar_intimo'];
+  var INTENCIONES = ['diagnostico', 'color', 'tienda', 'distribucion', 'dotacion', 'bienestar_intimo'];
   var ALLOWED_PARAMS = ['intencion', 'cta_ubicacion', 'section', 'lead_source', 'page_path'];
   // Solo cuentan los enlaces que nos escriben a nosotros: llevan número.
   // Los de «compartir» (wa.me/?text=…) abren el selector de contactos y no son un contacto.
@@ -389,6 +388,7 @@ document.addEventListener('click',function(e){
 
   function intencionFromPath(pathname) {
     var path = String(pathname || '');
+    if (/^\/colorimetria(\.html|\/|$)/.test(path)) return 'color';
     if (/^\/tienda\//.test(path)) return 'tienda';
     if (/^\/distribucion(\/|-)/.test(path)) return 'distribucion';
     if (/^\/dotacion-industrial\//.test(path)) return 'dotacion';
