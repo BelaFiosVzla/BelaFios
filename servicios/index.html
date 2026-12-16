@@ -237,13 +237,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2>Por qué no empezamos por el tratamiento</h2>
     <p>Casi todas llegan pidiendo algo concreto: un alisado, un botox, algo para la caída. Lo eligieron por lo que le funcionó a una amiga o por lo que vieron en Instagram.</p>
     <p>El mismo tratamiento no rinde igual en dos cabezas: un alisado sobre una hebra porosa se quiebra, y una terapia anticaída sobre un cuero cabelludo cargado de residuos rinde mucho menos.</p>
-    <p>Por eso cada clienta empieza con un Diagnóstico Biocapilar 360° de obsequio. Con lo que vemos en tu hebra elegimos el servicio, el orden y lo que usas en casa. Abajo están los 17, y el diagnóstico te dice cuál es el tuyo.</p>
+    <p>Por eso cada clienta empieza con un Diagnóstico Biocapilar 360° de obsequio. Con lo que vemos en tu hebra elegimos el servicio, el orden y lo que usas en casa. Abajo están los 17, y el diagnóstico te dice cuál es el tuyo. Si lo que quieres es cambiar de tono, la <a href="/colorimetria.html">colorimetría en Maracaibo</a> funciona igual: primero medimos tu hebra y después hablamos de color.</p>
   </div>
-<a href="/colorimetria.html" class="color-spotlight" aria-label="Colorimetría Consciente, nuevo servicio, únete a la lista de espera">
-  <div class="color-spotlight-badge">Nuevo · Abre el 12 de octubre · 20% OFF de lanzamiento</div>
+<a href="/colorimetria.html" class="color-spotlight" aria-label="Colorimetría Consciente, color con diagnóstico previo de capilógrafo HD">
+  <div class="color-spotlight-badge">Nuevo · Ya disponible</div>
   <div class="color-spotlight-title">Colorimetría <em>Consciente</em></div>
-  <p class="color-spotlight-desc">El primer servicio de color en Venezuela con diagnóstico computarizado y blindaje exclusivo Amazônica Beleza. Únete a la lista de espera y tendrás 20% OFF en todo el tratamiento.</p>
-  <div class="color-spotlight-cta">Unirme y asegurar mi 20% OFF →</div>
+  <p class="color-spotlight-desc">El único color de Venezuela que empieza leyendo tu hebra con capilógrafo HD, y que la blinda con la biotecnología de Amazônica Beleza antes y después del tono.</p>
+  <div class="color-spotlight-cta">Ver cómo llegas a tu color →</div>
 </a>
 
 <h2 class="cat-group-title">Terapias capilares</h2>
@@ -511,7 +511,7 @@ document.addEventListener('click',function(e){
  * Fuente única: este archivo. tools/tracking_build.py lo copia dentro de cada página
  * entre los marcadores bf-tracking (inicio y fin).
  * Eventos:
- *   whatsapp_click  -> intencion (diagnostico|tienda|distribucion|dotacion|bienestar_intimo), cta_ubicacion, section
+ *   whatsapp_click  -> intencion (diagnostico|color|tienda|distribucion|dotacion|bienestar_intimo), cta_ubicacion, section
  *   generate_lead   -> lead_source = guia_marabina, page_path (solo con respuesta OK del webhook)
  * Nunca se envían datos personales: safeParams filtra claves y valores. */
 (function (root, factory) {
@@ -521,7 +521,7 @@ document.addEventListener('click',function(e){
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var INTENCIONES = ['diagnostico', 'tienda', 'distribucion', 'dotacion', 'bienestar_intimo'];
+  var INTENCIONES = ['diagnostico', 'color', 'tienda', 'distribucion', 'dotacion', 'bienestar_intimo'];
   var ALLOWED_PARAMS = ['intencion', 'cta_ubicacion', 'section', 'lead_source', 'page_path'];
   // Solo cuentan los enlaces que nos escriben a nosotros: llevan número.
   // Los de «compartir» (wa.me/?text=…) abren el selector de contactos y no son un contacto.
@@ -539,6 +539,7 @@ document.addEventListener('click',function(e){
 
   function intencionFromPath(pathname) {
     var path = String(pathname || '');
+    if (/^\/colorimetria(\.html|\/|$)/.test(path)) return 'color';
     if (/^\/tienda\//.test(path)) return 'tienda';
     if (/^\/distribucion(\/|-)/.test(path)) return 'distribucion';
     if (/^\/dotacion-industrial\//.test(path)) return 'dotacion';

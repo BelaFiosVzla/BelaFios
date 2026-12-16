@@ -262,6 +262,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       · Reposición de Aminoácidos (sin alisar): 6 a 8 semanas.<br>
       · Botox capilar (<a href="/blog/botox-capilar-maracaibo-banho-de-rio.html">Baño de Río</a>): 8 a 12 semanas.</p>
       <p>Para que cualquiera de estos resultados dure más, usa shampoo sin sal (sulfatos), aplica <a href="/tienda/blindagem-bb-cream-termoprotector.html">Blindagem BB Cream</a> antes del calor y evita el cloro las primeras dos semanas.</p>
+      <p>Y si además te tiñes, el calendario de los dos procesos se cruza: entre el alisado y el color deben pasar de 15 a 21 días, y el color va primero. Lo explicamos caso por caso en la guía de <a href="/blog/tinte-despues-del-alisado-maracaibo.html">tinte después del alisado</a>.</p>
 
       <h2>¿La keratina es mala para embarazadas?</h2>
       <p>Los tratamientos con formol sí son un riesgo en el embarazo, porque sus vapores son tóxicos y pueden afectar al bebé. Los tratamientos sin formol como el Natural Pure que usamos en BelaFios son seguros: están certificados para embarazadas y lactantes, no hacen vapor, no huelen y no tienen ingredientes que puedan pasar al bebé.</p>
@@ -441,7 +442,7 @@ document.addEventListener('click',function(e){
  * Fuente única: este archivo. tools/tracking_build.py lo copia dentro de cada página
  * entre los marcadores bf-tracking (inicio y fin).
  * Eventos:
- *   whatsapp_click  -> intencion (diagnostico|tienda|distribucion|dotacion|bienestar_intimo), cta_ubicacion, section
+ *   whatsapp_click  -> intencion (diagnostico|color|tienda|distribucion|dotacion|bienestar_intimo), cta_ubicacion, section
  *   generate_lead   -> lead_source = guia_marabina, page_path (solo con respuesta OK del webhook)
  * Nunca se envían datos personales: safeParams filtra claves y valores. */
 (function (root, factory) {
@@ -451,7 +452,7 @@ document.addEventListener('click',function(e){
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var INTENCIONES = ['diagnostico', 'tienda', 'distribucion', 'dotacion', 'bienestar_intimo'];
+  var INTENCIONES = ['diagnostico', 'color', 'tienda', 'distribucion', 'dotacion', 'bienestar_intimo'];
   var ALLOWED_PARAMS = ['intencion', 'cta_ubicacion', 'section', 'lead_source', 'page_path'];
   // Solo cuentan los enlaces que nos escriben a nosotros: llevan número.
   // Los de «compartir» (wa.me/?text=…) abren el selector de contactos y no son un contacto.
@@ -469,6 +470,7 @@ document.addEventListener('click',function(e){
 
   function intencionFromPath(pathname) {
     var path = String(pathname || '');
+    if (/^\/colorimetria(\.html|\/|$)/.test(path)) return 'color';
     if (/^\/tienda\//.test(path)) return 'tienda';
     if (/^\/distribucion(\/|-)/.test(path)) return 'distribucion';
     if (/^\/dotacion-industrial\//.test(path)) return 'dotacion';

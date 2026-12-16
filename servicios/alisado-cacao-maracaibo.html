@@ -348,7 +348,7 @@ document.addEventListener('click',function(e){
  * Fuente única: este archivo. tools/tracking_build.py lo copia dentro de cada página
  * entre los marcadores bf-tracking (inicio y fin).
  * Eventos:
- *   whatsapp_click  -> intencion (diagnostico|tienda|distribucion|dotacion|bienestar_intimo), cta_ubicacion, section
+ *   whatsapp_click  -> intencion (diagnostico|color|tienda|distribucion|dotacion|bienestar_intimo), cta_ubicacion, section
  *   generate_lead   -> lead_source = guia_marabina, page_path (solo con respuesta OK del webhook)
  * Nunca se envían datos personales: safeParams filtra claves y valores. */
 (function (root, factory) {
@@ -358,7 +358,7 @@ document.addEventListener('click',function(e){
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var INTENCIONES = ['diagnostico', 'tienda', 'distribucion', 'dotacion', 'bienestar_intimo'];
+  var INTENCIONES = ['diagnostico', 'color', 'tienda', 'distribucion', 'dotacion', 'bienestar_intimo'];
   var ALLOWED_PARAMS = ['intencion', 'cta_ubicacion', 'section', 'lead_source', 'page_path'];
   // Solo cuentan los enlaces que nos escriben a nosotros: llevan número.
   // Los de «compartir» (wa.me/?text=…) abren el selector de contactos y no son un contacto.
@@ -376,6 +376,7 @@ document.addEventListener('click',function(e){
 
   function intencionFromPath(pathname) {
     var path = String(pathname || '');
+    if (/^\/colorimetria(\.html|\/|$)/.test(path)) return 'color';
     if (/^\/tienda\//.test(path)) return 'tienda';
     if (/^\/distribucion(\/|-)/.test(path)) return 'distribucion';
     if (/^\/dotacion-industrial\//.test(path)) return 'dotacion';

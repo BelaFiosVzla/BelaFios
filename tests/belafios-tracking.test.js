@@ -64,8 +64,26 @@ test('resolveIntencion: /dotacion-industrial/ -> dotacion y /bienestar-intimo/ -
   assert.equal(T.resolveIntencion('dotacion', '/'), 'dotacion');
 });
 
+// ---------- A4. color: la Colorimetría Consciente tiene su propia intención ----------
+test('resolveIntencion: las rutas de colorimetría -> color', () => {
+  assert.equal(T.resolveIntencion(null, '/colorimetria.html'), 'color');
+  assert.equal(T.resolveIntencion(null, '/colorimetria'), 'color');
+  assert.equal(T.resolveIntencion(null, '/colorimetria/'), 'color');
+});
+
+test('resolveIntencion: color es un valor explícito válido desde cualquier página', () => {
+  assert.equal(T.resolveIntencion('color', '/'), 'color');
+  assert.equal(T.resolveIntencion('  Color ', '/blog/tinte-sin-danar-cabello-maracaibo.html'), 'color');
+  assert.equal(T.resolveIntencion('COLOR', '/servicios/'), 'color');
+});
+
+test('resolveIntencion: una ruta que solo empieza parecido no es color', () => {
+  assert.equal(T.resolveIntencion(null, '/colorimetria-salones.html'), 'diagnostico');
+  assert.equal(T.resolveIntencion(null, '/blog/colorimetria-consciente.html'), 'diagnostico');
+});
+
 test('resolveIntencion: cualquier otra ruta -> diagnostico (valor por defecto)', () => {
-  for (const p of ['/', '/index.html', '/blog/keratina-cabello-venezuela.html', '/servicios/', '/colorimetria.html', '', undefined]) {
+  for (const p of ['/', '/index.html', '/blog/keratina-cabello-venezuela.html', '/servicios/', '', undefined]) {
     assert.equal(T.resolveIntencion(null, p), 'diagnostico', String(p));
   }
 });

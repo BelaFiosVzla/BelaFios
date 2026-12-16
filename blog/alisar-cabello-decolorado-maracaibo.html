@@ -236,7 +236,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <h2>¿Qué le hace la decoloración a tu cabello?</h2>
-      <p>La decoloración abre la cutícula y saca el pigmento natural desde adentro de la fibra. En ese proceso la hebra pierde parte de su masa proteica, de sus lípidos naturales y de su capacidad de retener agua, así que queda más porosa, más frágil y con menos reservas, aunque por fuera se vea preciosa.</p>
+      <p>La decoloración abre la cutícula y saca el pigmento natural desde adentro de la fibra. En ese proceso la hebra pierde parte de su masa proteica, de sus lípidos naturales y de su capacidad de retener agua, así que queda más porosa, más frágil y con menos reservas, aunque por fuera se vea preciosa. Si lo que viene después es otro tono y no un alisado, mira cómo trabajamos el <a href="/colorimetria.html">color sin dañar tu hebra</a>: el capilógrafo HD te dice cuánto aguanta la fibra antes de que alguien abra un tubo.</p>
       <p>Por eso el cabello decolorado sufre el doble en Maracaibo, porque la porosidad extra deja que la <a href="/blog/por-que-sufre-cabello-maracaibo.html">humedad y el sol marabino</a> entren y desgasten la fibra con mucha más facilidad que en un cabello virgen.</p>
 
       <h2>¿Cuánto tiempo hay que esperar entre la decoloración y el alisado?</h2>
@@ -386,7 +386,7 @@ document.addEventListener('click',function(e){
  * Fuente única: este archivo. tools/tracking_build.py lo copia dentro de cada página
  * entre los marcadores bf-tracking (inicio y fin).
  * Eventos:
- *   whatsapp_click  -> intencion (diagnostico|tienda|distribucion|dotacion|bienestar_intimo), cta_ubicacion, section
+ *   whatsapp_click  -> intencion (diagnostico|color|tienda|distribucion|dotacion|bienestar_intimo), cta_ubicacion, section
  *   generate_lead   -> lead_source = guia_marabina, page_path (solo con respuesta OK del webhook)
  * Nunca se envían datos personales: safeParams filtra claves y valores. */
 (function (root, factory) {
@@ -396,7 +396,7 @@ document.addEventListener('click',function(e){
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var INTENCIONES = ['diagnostico', 'tienda', 'distribucion', 'dotacion', 'bienestar_intimo'];
+  var INTENCIONES = ['diagnostico', 'color', 'tienda', 'distribucion', 'dotacion', 'bienestar_intimo'];
   var ALLOWED_PARAMS = ['intencion', 'cta_ubicacion', 'section', 'lead_source', 'page_path'];
   // Solo cuentan los enlaces que nos escriben a nosotros: llevan número.
   // Los de «compartir» (wa.me/?text=…) abren el selector de contactos y no son un contacto.
@@ -414,6 +414,7 @@ document.addEventListener('click',function(e){
 
   function intencionFromPath(pathname) {
     var path = String(pathname || '');
+    if (/^\/colorimetria(\.html|\/|$)/.test(path)) return 'color';
     if (/^\/tienda\//.test(path)) return 'tienda';
     if (/^\/distribucion(\/|-)/.test(path)) return 'distribucion';
     if (/^\/dotacion-industrial\//.test(path)) return 'dotacion';
