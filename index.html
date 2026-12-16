@@ -481,11 +481,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="color-spot" aria-labelledby="color-spot-h">
   <div class="color-spot-in">
-    <div class="color-spot-tag">Ya disponible · 20% OFF de lanzamiento</div>
+    <div class="color-spot-tag">Ya disponible en Maracaibo</div>
     <h2 class="color-spot-h" id="color-spot-h">Colorimetría <em>Consciente</em></h2>
-    <p class="color-spot-p">Es el color que siempre quisiste, con diagnóstico primero, formulado con Wella Professionals y protegido con las terapias de Amazônica&nbsp;Beleza, que en Venezuela solo tiene BelaFios.</p>
+    <p class="color-spot-p">Antes de tocar tu color te leemos la hebra con <strong>capilógrafo HD</strong>, y somos el único centro del país que diagnostica tu fibra así antes de teñirla. La blindamos con la biotecnología de <strong>Amazônica&nbsp;Beleza</strong>, que en Venezuela solo tiene BelaFios, y el tono lo formulamos con Wella Professionals.</p>
     <div class="color-spot-sw" aria-hidden="true"><i style="background:#1d1a18"></i><i style="background:#4a2c1d"></i><i style="background:#7d5238"></i><i style="background:#a8502a"></i><i style="background:#b9834c"></i><i style="background:#d2a567"></i><i style="background:#e2c27f"></i><i style="background:#ece3d2"></i></div>
-    <a href="/colorimetria.html" class="color-spot-btn" onclick="if(window.gtag)gtag('event','colorimetria_click',{'section':'home_spot'});">Ver Colorimetría Consciente →</a>
+    <a href="/colorimetria.html" class="color-spot-btn" onclick="if(window.gtag)gtag('event','colorimetria_click',{'section':'home_spot'});">Ver cómo llegas a tu color →</a>
   </div>
 </section>
 
@@ -1025,7 +1025,7 @@ window.addEventListener('scroll',function(){requestAnimationFrame(upd);},{passiv
  * Fuente única: este archivo. tools/tracking_build.py lo copia dentro de cada página
  * entre los marcadores bf-tracking (inicio y fin).
  * Eventos:
- *   whatsapp_click  -> intencion (diagnostico|tienda|distribucion|dotacion|bienestar_intimo), cta_ubicacion, section
+ *   whatsapp_click  -> intencion (diagnostico|color|tienda|distribucion|dotacion|bienestar_intimo), cta_ubicacion, section
  *   generate_lead   -> lead_source = guia_marabina, page_path (solo con respuesta OK del webhook)
  * Nunca se envían datos personales: safeParams filtra claves y valores. */
 (function (root, factory) {
@@ -1035,7 +1035,7 @@ window.addEventListener('scroll',function(){requestAnimationFrame(upd);},{passiv
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var INTENCIONES = ['diagnostico', 'tienda', 'distribucion', 'dotacion', 'bienestar_intimo'];
+  var INTENCIONES = ['diagnostico', 'color', 'tienda', 'distribucion', 'dotacion', 'bienestar_intimo'];
   var ALLOWED_PARAMS = ['intencion', 'cta_ubicacion', 'section', 'lead_source', 'page_path'];
   // Solo cuentan los enlaces que nos escriben a nosotros: llevan número.
   // Los de «compartir» (wa.me/?text=…) abren el selector de contactos y no son un contacto.
@@ -1053,6 +1053,7 @@ window.addEventListener('scroll',function(){requestAnimationFrame(upd);},{passiv
 
   function intencionFromPath(pathname) {
     var path = String(pathname || '');
+    if (/^\/colorimetria(\.html|\/|$)/.test(path)) return 'color';
     if (/^\/tienda\//.test(path)) return 'tienda';
     if (/^\/distribucion(\/|-)/.test(path)) return 'distribucion';
     if (/^\/dotacion-industrial\//.test(path)) return 'dotacion';
